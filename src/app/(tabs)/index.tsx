@@ -1,21 +1,24 @@
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, Layout, Typography } from '../../constants/theme';
 
 export default function HomeScreen() {
   const router = useRouter();
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-    >
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.heroCard}>
-        <Text style={styles.heroEmoji}>🍲</Text>
-        <Text style={styles.heroTitle}>Traditional Tashkent Dining</Text>
-        <Text style={styles.heroNote}>
-          Pre-order slow-cooked plov so it is ready when you arrive
-        </Text>
+        <Image
+          source={require('../../../assets/images/restaurant-hero.jpg')}
+          style={styles.heroImage}
+          resizeMode="cover"
+        />
+        <View style={styles.heroOverlay}>
+          <Text style={styles.heroTitle}>Silk Road Kitchen</Text>
+          <Text style={styles.heroNote}>
+            Pre-order slow-cooked plov so it is ready when you arrive
+          </Text>
+        </View>
       </View>
 
       <View style={styles.infoCard}>
@@ -29,7 +32,7 @@ export default function HomeScreen() {
             styles.primaryButton,
             pressed && styles.buttonPressed,
           ]}
-          onPress={() => router.push('/(tabs)/bookings')}
+          onPress={() => router.push('/book-table')}
         >
           <Text style={styles.primaryButtonText}>Book a table</Text>
         </Pressable>
@@ -58,30 +61,28 @@ const styles = StyleSheet.create({
     gap: 18,
   },
   heroCard: {
-    backgroundColor: Colors.surfaceMuted,
+    backgroundColor: Colors.card,
     borderRadius: Layout.radius,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: 24,
-    minHeight: 190,
-    justifyContent: 'center',
-    alignItems: 'center',
+    overflow: 'hidden',
   },
-  heroEmoji: {
-    fontSize: 44,
-    marginBottom: 10,
+  heroImage: {
+    width: '100%',
+    height: 190,
+  },
+  heroOverlay: {
+    padding: 16,
+    gap: 4,
   },
   heroTitle: {
     fontSize: Typography.heading,
     fontWeight: '700',
     color: Colors.text,
-    textAlign: 'center',
-    marginBottom: 6,
   },
   heroNote: {
     fontSize: Typography.body,
     color: Colors.textMuted,
-    textAlign: 'center',
     lineHeight: 22,
   },
   infoCard: {
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
   },
   actions: {
     gap: 14,
-    marginTop: 6,
+    marginTop: 4,
   },
   primaryButton: {
     backgroundColor: Colors.primary,

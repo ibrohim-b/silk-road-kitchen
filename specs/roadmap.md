@@ -19,13 +19,13 @@ and merged on its own.
       quantity `-`/`+`, "Add to pre-order" button)
 
 ## Phase 3 — Book a table
-- [ ] BookingService (`findFreeTable(date, time, guests)` following
+- [x] BookingService (`findFreeTable(date, time, guests)` following
       `docs/uml/sequence-diagram.png`)
-- [ ] Book a table screen: date selector, time slot pills, guests `-`/`+`,
+- [x] Book a table screen: date selector, time slot pills, guests `-`/`+`,
       customer name & phone inputs
-- [ ] Availability status card: shows free table (e.g. `Table #5 (4 seats)`) or
+- [x] Availability status card: shows free table (e.g. `Table #5 (4 seats)`) or
       suggests alternative available times when full
-- [ ] Large buttons: "Continue to pre-order" and "Book without pre-order"
+- [x] Large buttons: "Continue to pre-order" and "Book without pre-order"
 
 ## Phase 4 — Pre-order & Booking confirmed
 - [ ] Shared booking/pre-order state (`AppContext`) and `PreOrder` helpers
