@@ -18,6 +18,11 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="dish/[id]" options={{ title: 'Dish details' }} />
         <Stack.Screen name="book-table" options={{ title: 'Book a table' }} />
+        <Stack.Screen name="pre-order" options={{ title: 'Pre-order' }} />
+        <Stack.Screen
+          name="booking-confirmed/[id]"
+          options={{ title: 'Booking confirmed', headerBackVisible: false }}
+        />
       </Stack>
     </AppProvider>
   );

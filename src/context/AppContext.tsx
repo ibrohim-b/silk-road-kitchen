@@ -19,7 +19,7 @@ interface AppContextValue {
   addToPreOrder: (menuItem: MenuItem, quantity: number) => void;
   updatePreOrderQuantity: (menuItemId: string, quantity: number) => void;
   clearPreOrder: () => void;
-  confirmNewBooking: (includePreOrder: boolean) => Booking | null;
+  confirmNewBooking: (includePreOrder: boolean, notes?: string) => Booking | null;
   cancelBooking: (bookingId: string) => void;
   getSelectedFreeTable: () => Table | null;
 }
@@ -79,7 +79,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     );
   }
 
-  function confirmNewBooking(includePreOrder: boolean): Booking | null {
+  function confirmNewBooking(includePreOrder: boolean, notes?: string): Booking | null {
     const freeTable = getSelectedFreeTable();
     if (!freeTable) return null;
 
@@ -94,6 +94,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       time: draftBooking.time,
       guests: draftBooking.guests,
       preOrderItems: includePreOrder ? preOrderItems : [],
+      notes: includePreOrder ? notes : undefined,
     });
 
     setBookings((prev) => [newBooking, ...prev]);

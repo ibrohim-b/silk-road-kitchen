@@ -86,7 +86,7 @@ export default function MenuScreen() {
               styles.preOrderButton,
               pressed && styles.pressed,
             ]}
-            onPress={() => router.push('/(tabs)/bookings')}
+            onPress={() => router.push('/pre-order')}
           >
             <Text style={styles.preOrderButtonText}>
               Go to Pre-order ({itemCount} {itemCount === 1 ? 'item' : 'items'})

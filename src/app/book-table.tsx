@@ -59,14 +59,21 @@ export default function BookTableScreen() {
 
   function handleContinueToPreOrder() {
     if (!validateInputs()) return;
-    router.push('/(tabs)/menu');
+    if (preOrderItems.length > 0) {
+      router.push('/pre-order');
+    } else {
+      router.push('/(tabs)/menu');
+    }
   }
 
   function handleBookWithoutPreOrder() {
     if (!validateInputs()) return;
     const created = confirmNewBooking(false);
     if (created) {
-      router.replace({ pathname: '/(tabs)/bookings', params: { latest: created.confirmationCode } });
+      router.replace({
+        pathname: '/booking-confirmed/[id]',
+        params: { id: created.id },
+      });
     }
   }
 
