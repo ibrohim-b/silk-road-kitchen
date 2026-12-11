@@ -11,11 +11,11 @@ and merged on its own.
       buttons (`>= 56px` height, `>= 18pt` text)
 
 ## Phase 2 — Menu
-- [ ] Domain types (`src/types/models.ts`) following `docs/uml/class-diagram.png`
-- [ ] Mock data for menu items (`src/data/menu.ts`) and tables (`src/data/tables.ts`)
-- [ ] Menu screen with category filter pills (`All`, `Main`, `Salads`, `Drinks`),
+- [x] Domain types (`src/types/models.ts`) following `docs/uml/class-diagram.png`
+- [x] Mock data for menu items (`src/data/menu.ts`) and tables (`src/data/tables.ts`)
+- [x] Menu screen with category filter pills (`All`, `Main`, `Salads`, `Drinks`),
       dish photo, name, price in UZS, prep time, and pre-order shortcut bar
-- [ ] Dish details screen (`photo`, description, price in UZS, prep time,
+- [x] Dish details screen (`photo`, description, price in UZS, prep time,
       quantity `-`/`+`, "Add to pre-order" button)
 
 ## Phase 3 — Book a table
