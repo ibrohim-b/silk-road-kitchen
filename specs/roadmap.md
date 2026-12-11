@@ -28,12 +28,12 @@ and merged on its own.
 - [x] Large buttons: "Continue to pre-order" and "Book without pre-order"
 
 ## Phase 4 — Pre-order & Booking confirmed
-- [ ] Shared booking/pre-order state (`AppContext`) and `PreOrder` helpers
+- [x] Shared booking/pre-order state (`AppContext`) and `PreOrder` helpers
       (`total()`, `cookStartTime()`, enforcing Malika's 2-hour lead-time note)
-- [ ] Pre-order screen: booking summary strip, chosen dishes with `-`/`+`
+- [x] Pre-order screen: booking summary strip, chosen dishes with `-`/`+`
       quantities, "+ Add more dishes", kitchen cook-start time, total in UZS,
       "Confirm booking" button
-- [ ] Booking confirmed screen: confirmation code (`#SRK-...`), ready time,
+- [x] Booking confirmed screen: confirmation code (`#SRK-...`), ready time,
       booking & dish summary, "View my bookings" and "Back to Home" buttons
 
 ## Phase 5 — My Bookings
