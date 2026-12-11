@@ -1,16 +1,42 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { MenuItem, OrderItem } from '../types/models';
+import { AVAILABLE_DATES, INITIAL_BOOKINGS, TABLES } from '../data/tables';
+import { createBookingRecord, findFreeTable } from '../services/BookingService';
+import type { Booking, MenuItem, OrderItem, Table } from '../types/models';
+
+export interface DraftBooking {
+  date: string;
+  time: string;
+  guests: number;
+  customerName: string;
+  customerPhone: string;
+}
 
 interface AppContextValue {
+  bookings: Booking[];
+  draftBooking: DraftBooking;
+  setDraftBooking: (updater: (prev: DraftBooking) => DraftBooking) => void;
   preOrderItems: OrderItem[];
   addToPreOrder: (menuItem: MenuItem, quantity: number) => void;
   updatePreOrderQuantity: (menuItemId: string, quantity: number) => void;
   clearPreOrder: () => void;
+  confirmNewBooking: (includePreOrder: boolean) => Booking | null;
+  cancelBooking: (bookingId: string) => void;
+  getSelectedFreeTable: () => Table | null;
 }
+
+const DEFAULT_DRAFT: DraftBooking = {
+  date: AVAILABLE_DATES[1], // Fri, Dec 18
+  time: '19:00',
+  guests: 4,
+  customerName: '',
+  customerPhone: '',
+};
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);
+  const [draftBooking, setDraftBooking] = useState<DraftBooking>(DEFAULT_DRAFT);
   const [preOrderItems, setPreOrderItems] = useState<OrderItem[]>([]);
 
   function addToPreOrder(menuItem: MenuItem, quantity: number) {
@@ -43,13 +69,59 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPreOrderItems([]);
   }
 
+  function getSelectedFreeTable(): Table | null {
+    return findFreeTable(
+      TABLES,
+      bookings,
+      draftBooking.date,
+      draftBooking.time,
+      draftBooking.guests
+    );
+  }
+
+  function confirmNewBooking(includePreOrder: boolean): Booking | null {
+    const freeTable = getSelectedFreeTable();
+    if (!freeTable) return null;
+
+    const newBooking = createBookingRecord({
+      existingBookings: bookings,
+      customer: {
+        name: draftBooking.customerName,
+        phone: draftBooking.customerPhone,
+      },
+      table: freeTable,
+      date: draftBooking.date,
+      time: draftBooking.time,
+      guests: draftBooking.guests,
+      preOrderItems: includePreOrder ? preOrderItems : [],
+    });
+
+    setBookings((prev) => [newBooking, ...prev]);
+    if (includePreOrder) {
+      setPreOrderItems([]);
+    }
+    return newBooking;
+  }
+
+  function cancelBooking(bookingId: string) {
+    setBookings((prev) =>
+      prev.map((b) => (b.id === bookingId ? { ...b, status: 'cancelled' } : b))
+    );
+  }
+
   return (
     <AppContext.Provider
       value={{
+        bookings,
+        draftBooking,
+        setDraftBooking,
         preOrderItems,
         addToPreOrder,
         updatePreOrderQuantity,
         clearPreOrder,
+        confirmNewBooking,
+        cancelBooking,
+        getSelectedFreeTable,
       }}
     >
       {children}
