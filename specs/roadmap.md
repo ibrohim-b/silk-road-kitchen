@@ -37,8 +37,8 @@ and merged on its own.
       booking & dish summary, "View my bookings" and "Back to Home" buttons
 
 ## Phase 5 — My Bookings
-- [ ] Persist bookings locally with `@react-native-async-storage/async-storage`
-- [ ] My bookings screen: list of bookings with `#SRK-...` code, status badge
+- [x] Persist bookings locally with `@react-native-async-storage/async-storage`
+- [x] My bookings screen: list of bookings with `#SRK-...` code, status badge
       (`Confirmed`, `Requested`, `Cancelled`), table/date/guests, pre-order
       items & total in UZS, and "Cancel booking" action
 

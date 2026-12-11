@@ -1,7 +1,16 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import { AVAILABLE_DATES, INITIAL_BOOKINGS, TABLES } from '../data/tables';
 import { createBookingRecord, findFreeTable } from '../services/BookingService';
 import type { Booking, MenuItem, OrderItem, Table } from '../types/models';
+
+const STORAGE_KEY = 'silk-road-kitchen:bookings:v1';
 
 export interface DraftBooking {
   date: string;
@@ -36,8 +45,38 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);
+  const [hydrated, setHydrated] = useState(false);
   const [draftBooking, setDraftBooking] = useState<DraftBooking>(DEFAULT_DRAFT);
   const [preOrderItems, setPreOrderItems] = useState<OrderItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((raw) => {
+        if (!active || !raw) return;
+        const parsed = JSON.parse(raw) as Booking[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setBookings(parsed);
+        }
+      })
+      .catch(() => {
+        // Fallback to seed bookings if storage is unavailable
+      })
+      .finally(() => {
+        if (active) setHydrated(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(bookings)).catch(() => {
+      // Ignore storage write errors on restricted environments
+    });
+  }, [bookings, hydrated]);
 
   function addToPreOrder(menuItem: MenuItem, quantity: number) {
     if (quantity <= 0) return;
